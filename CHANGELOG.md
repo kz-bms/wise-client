@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 3.0.0 - 2026-06-09
+
+### Breaking
+
+- `X-Idempotence-Uuid` is now required on `createQuoteV3`, `updateQuoteV3`, `createRecipientAccountV1`, `createTransferV1`, and `convertCurrenciesV2`. Callers that previously relied on auto-generated UUIDs (or omitted the header entirely) will throw `WiseError({code:'IDEMPOTENCY_REQUIRED'})`.
+- `createTransferV1` no longer auto-generates `customerTransactionId`. It is now required from the caller.
+- Errors are now thrown as `WiseError` instead of raw axios errors. Existing catch blocks that depend on `error.response.status` should read `err.status` and `err.code`. Wise's raw `errors[]` array is preserved on `err.wiseErrors`; the original axios error is preserved on `err.cause`.
+
+### Added
+
+- `getAccountRequirementsForQuote({ quoteId })` — GET the recipient requirements for a specific quote (Wise's recommended quote-first flow).
+- `refreshAccountRequirementsForQuote({ quoteId, details })` — POST the partial form state to refresh requirements (drives dynamic-form branch selection on the consumer side).
+- `lib/errors.js` exports `WiseError` and `toWiseError`. `WiseError` has `code` (normalized: `VALIDATION` / `RATE_LIMITED` / `SCA_REQUIRED` / `IDEMPOTENCY_CONFLICT` / `IDEMPOTENCY_REQUIRED` / `UNKNOWN`), `status`, `wiseErrors` (raw pass-through), and `cause`.
+- `lib/utils.js` exports `makeScaHttpRequest` — factored SCA challenge-response retry. Used internally by `fundTransferV3` and ready for any future method that can hit a SCA challenge.
+
+### Changed
+
+- `fundTransferV3` refactored to use `makeScaHttpRequest`. External behavior unchanged.
+- `makeHttpRequest` now wraps thrown axios errors as `WiseError` at the chokepoint, so every method gets structured errors for free.
+
 ## 2.0.7 - 2022-10-08
 
 - Add method `createQuoteV3` to create a quote for a profile
