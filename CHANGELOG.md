@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.0.1 - 2026-07-10
+
+### Fixed
+
+- Sandbox host updated to `https://api.wise-sandbox.com` — Wise decommissioned `api.sandbox.transferwise.tech`, which now rejects every token with `invalid_token`.
+
 ## 3.0.0 - 2026-06-09
 
 ### Breaking
