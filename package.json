@@ -1,6 +1,6 @@
 {
   "name": "transferwise",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "A simple client for Wise's API written in Node JS (ES7)",
   "main": "lib/Wise.js",
   "engines": {
@@ -41,9 +41,8 @@
   },
   "homepage": "https://github.com/13pass/wise-client#readme",
   "dependencies": {
-    "axios": "^0.24.0",
-    "dotenv": "^10.0.0",
-    "uuid": "^8.3.2"
+    "axios": "^1.18.1",
+    "dotenv": "^10.0.0"
   },
   "devDependencies": {
     "eslint": "^8.51.0",

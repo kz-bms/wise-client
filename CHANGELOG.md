@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 3.1.0 - 2026-07-10
+
+### Security
+
+- axios `^0.24.0` → `^1.18.1` (SSRF/credential-leak advisories GHSA-jr5f-v2jv-69x6, GHSA-3g43-6gmg-66jw and follow-redirects header-leak advisories all resolved; follow-redirects now 1.16.0). No API changes — error normalization already flows through `toWiseError`.
+- Removed unused `uuid` dependency (GHSA-w5hq-g745-h8pq); idempotency UUIDs are caller-supplied since 3.0.0.
+
 ## 3.0.1 - 2026-07-10
 
 ### Fixed
