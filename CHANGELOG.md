@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.2.0 - 2026-07-11
+
+### Added
+
+- `language` constructor option — sets `Accept-Language` on every request so Wise returns localized field labels, requirement titles and validation messages (e.g. `fr`). Unset = English.
+
 ## 3.1.0 - 2026-07-10
 
 ### Security
