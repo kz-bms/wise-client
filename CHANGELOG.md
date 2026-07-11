@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.2.1 - 2026-07-11
+
+### Changed
+
+- Production host `api.transferwise.com` → `https://api.wise.com` (canonical post-rebrand host; verified equivalent, avoids the legacy-domain decommissioning that already killed the old sandbox host).
+
 ## 3.2.0 - 2026-07-11
 
 ### Added
